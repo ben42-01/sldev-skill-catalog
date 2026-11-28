@@ -313,6 +313,43 @@
       }
     },
     {
+      "id": "market-watch",
+      "kind": "mcp",
+      "title": "Market watch",
+      "summary": "Watches any pair you choose on Binance, Bybit and Kraken for volume breakouts and tightening ranges. Public data only, no keys, no trading; also runs as a scheduled check that alerts you.",
+      "category": "markets",
+      "tags": [
+        "crypto",
+        "alerts",
+        "breakout",
+        "volume",
+        "schedule"
+      ],
+      "agents": [
+        "any"
+      ],
+      "needs": [],
+      "network": true,
+      "writes": [],
+      "author": "sldev",
+      "license": "Apache-2.0",
+      "version": "0.1.0",
+      "path": "mcp/market-watch.yml",
+      "hash": "cf0c3540ebe74043",
+      "server": {
+        "transport": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "sldev-market-watch",
+          "mcp"
+        ],
+        "env": [],
+        "homepage": "https://github.com/ben42-01/sldev-skill-catalog/tree/main/servers/market-watch",
+        "ours": true
+      }
+    },
+    {
       "id": "playwright",
       "kind": "mcp",
       "title": "Playwright",

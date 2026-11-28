@@ -22,3 +22,20 @@ jobs:
       - run: npm test
       - name: catalog.json is up to date
         run: node scripts/build.ts --check
+
+  market-watch:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: servers/market-watch
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: servers/market-watch/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
