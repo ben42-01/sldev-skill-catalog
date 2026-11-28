@@ -1,0 +1,15 @@
+id: linear
+kind: mcp
+title: Linear
+summary: Read, create and update Linear issues and projects, from Linear's hosted server (sign in with OAuth).
+category: tickets
+tags: [issues, project-management]
+network: true
+transport: http
+url: https://mcp.linear.app/mcp
+env: []
+homepage: https://linear.app/docs/mcp
+ours: false
+author: Linear
+license: proprietary (hosted)
+version: 1.0.0

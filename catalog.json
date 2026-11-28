@@ -1,0 +1,416 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "bug-repro-first",
+      "kind": "skill",
+      "title": "Reproduce the bug first",
+      "summary": "Writes a test that fails for the bug's reason before any fix, then shows it passing after.",
+      "category": "debugging",
+      "tags": [
+        "testing",
+        "bugs",
+        "tdd"
+      ],
+      "agents": [
+        "any"
+      ],
+      "needs": [],
+      "network": false,
+      "writes": [
+        "tests",
+        "src"
+      ],
+      "author": "sldev",
+      "license": "Apache-2.0",
+      "version": "1.0.0",
+      "path": "skills/bug-repro-first",
+      "hash": "697e5b3a8c391d45"
+    },
+    {
+      "id": "prove-it",
+      "kind": "skill",
+      "title": "Prove it before saying done",
+      "summary": "Makes the agent run the real checks, show their output and reproduce the fix before it claims success.",
+      "category": "quality",
+      "tags": [
+        "testing",
+        "verification"
+      ],
+      "agents": [
+        "any"
+      ],
+      "needs": [],
+      "network": false,
+      "writes": [],
+      "author": "sldev",
+      "license": "Apache-2.0",
+      "version": "1.0.0",
+      "path": "skills/prove-it",
+      "hash": "feae918edce7bf0c"
+    },
+    {
+      "id": "release-notes",
+      "kind": "skill",
+      "title": "Release notes from git",
+      "summary": "Writes user-facing release notes from the commits and pull requests since the last tag.",
+      "category": "shipping",
+      "tags": [
+        "git",
+        "changelog",
+        "releases"
+      ],
+      "agents": [
+        "any"
+      ],
+      "needs": [
+        "git",
+        "gh"
+      ],
+      "network": false,
+      "writes": [
+        "CHANGELOG.md"
+      ],
+      "author": "sldev",
+      "license": "Apache-2.0",
+      "version": "1.0.0",
+      "path": "skills/release-notes",
+      "hash": "cdaf749bba98f128"
+    },
+    {
+      "id": "debugging",
+      "kind": "pack",
+      "title": "Debugging",
+      "summary": "Reproduce a bug with a failing test, fix it, prove it, and see the errors behind it in Sentry.",
+      "category": "debugging",
+      "tags": [
+        "bugs",
+        "testing"
+      ],
+      "agents": [
+        "any"
+      ],
+      "needs": [],
+      "network": true,
+      "writes": [
+        "src",
+        "tests"
+      ],
+      "author": "sldev",
+      "license": "Apache-2.0",
+      "version": "1.0.0",
+      "path": "packs/debugging.yml",
+      "hash": "a612f225949ac44c",
+      "skills": [
+        "bug-repro-first",
+        "prove-it"
+      ],
+      "mcp": [
+        "sentry"
+      ]
+    },
+    {
+      "id": "ship-it",
+      "kind": "pack",
+      "title": "Ship it",
+      "summary": "Prove the change works, write the release notes, and work with pull requests and Actions on GitHub.",
+      "category": "shipping",
+      "tags": [
+        "releases",
+        "github"
+      ],
+      "agents": [
+        "any"
+      ],
+      "needs": [
+        "gh",
+        "git"
+      ],
+      "network": true,
+      "writes": [
+        "CHANGELOG.md"
+      ],
+      "author": "sldev",
+      "license": "Apache-2.0",
+      "version": "1.0.0",
+      "path": "packs/ship-it.yml",
+      "hash": "54d465dbf8e7fc2c",
+      "skills": [
+        "prove-it",
+        "release-notes"
+      ],
+      "mcp": [
+        "github"
+      ]
+    },
+    {
+      "id": "atlassian",
+      "kind": "mcp",
+      "title": "Atlassian (Jira and Confluence)",
+      "summary": "Jira issues and Confluence pages from Atlassian's hosted server (sign in with OAuth).",
+      "category": "tickets",
+      "tags": [
+        "jira",
+        "confluence",
+        "issues",
+        "docs"
+      ],
+      "agents": [
+        "any"
+      ],
+      "needs": [],
+      "network": true,
+      "writes": [],
+      "author": "Atlassian",
+      "license": "Apache-2.0",
+      "version": "1.0.0",
+      "path": "mcp/atlassian.yml",
+      "hash": "28efd0c6a0ee5a7e",
+      "server": {
+        "transport": "http",
+        "url": "https://mcp.atlassian.com/v2/mcp",
+        "env": [],
+        "homepage": "https://github.com/atlassian/atlassian-mcp-server",
+        "ours": false
+      }
+    },
+    {
+      "id": "chrome-devtools",
+      "kind": "mcp",
+      "title": "Chrome DevTools",
+      "summary": "Performance traces, console and network requests of a page in Chrome. Listed with Google's usage statistics turned off.",
+      "category": "browser",
+      "tags": [
+        "browser",
+        "performance",
+        "debugging"
+      ],
+      "agents": [
+        "any"
+      ],
+      "needs": [],
+      "network": true,
+      "writes": [],
+      "author": "Chrome DevTools team",
+      "license": "Apache-2.0",
+      "version": "1.0.0",
+      "path": "mcp/chrome-devtools.yml",
+      "hash": "408bebc9080af08b",
+      "server": {
+        "transport": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "chrome-devtools-mcp@latest",
+          "--no-usage-statistics"
+        ],
+        "env": [],
+        "homepage": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+        "ours": false
+      }
+    },
+    {
+      "id": "context7",
+      "kind": "mcp",
+      "title": "Context7",
+      "summary": "Current, version-specific library docs and examples pulled into the agent's context. Queries go to context7.com.",
+      "category": "docs",
+      "tags": [
+        "docs",
+        "libraries"
+      ],
+      "agents": [
+        "any"
+      ],
+      "needs": [],
+      "network": true,
+      "writes": [],
+      "author": "Upstash",
+      "license": "MIT",
+      "version": "1.0.0",
+      "path": "mcp/context7.yml",
+      "hash": "cf3bfe70ceb85c98",
+      "server": {
+        "transport": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "@upstash/context7-mcp"
+        ],
+        "env": [],
+        "homepage": "https://github.com/upstash/context7",
+        "ours": false
+      }
+    },
+    {
+      "id": "github",
+      "kind": "mcp",
+      "title": "GitHub",
+      "summary": "Issues, pull requests, Actions runs and code search from any agent. GitHub's official server; pick read-only or a smaller toolset on its homepage.",
+      "category": "git",
+      "tags": [
+        "github",
+        "pull-requests",
+        "issues",
+        "ci"
+      ],
+      "agents": [
+        "any"
+      ],
+      "needs": [],
+      "network": true,
+      "writes": [],
+      "author": "GitHub",
+      "license": "MIT",
+      "version": "1.0.0",
+      "path": "mcp/github.yml",
+      "hash": "47f96275062630b2",
+      "server": {
+        "transport": "stdio",
+        "command": "docker",
+        "args": [
+          "run",
+          "-i",
+          "--rm",
+          "-e",
+          "GITHUB_PERSONAL_ACCESS_TOKEN",
+          "ghcr.io/github/github-mcp-server"
+        ],
+        "env": [
+          "GITHUB_PERSONAL_ACCESS_TOKEN"
+        ],
+        "homepage": "https://github.com/github/github-mcp-server",
+        "ours": false
+      }
+    },
+    {
+      "id": "linear",
+      "kind": "mcp",
+      "title": "Linear",
+      "summary": "Read, create and update Linear issues and projects, from Linear's hosted server (sign in with OAuth).",
+      "category": "tickets",
+      "tags": [
+        "issues",
+        "project-management"
+      ],
+      "agents": [
+        "any"
+      ],
+      "needs": [],
+      "network": true,
+      "writes": [],
+      "author": "Linear",
+      "license": "proprietary (hosted)",
+      "version": "1.0.0",
+      "path": "mcp/linear.yml",
+      "hash": "6454e164dcabdf47",
+      "server": {
+        "transport": "http",
+        "url": "https://mcp.linear.app/mcp",
+        "env": [],
+        "homepage": "https://linear.app/docs/mcp",
+        "ours": false
+      }
+    },
+    {
+      "id": "playwright",
+      "kind": "mcp",
+      "title": "Playwright",
+      "summary": "Drives a real browser to click through pages, fill forms and take screenshots. Microsoft's official server.",
+      "category": "browser",
+      "tags": [
+        "browser",
+        "testing",
+        "screenshots",
+        "e2e"
+      ],
+      "agents": [
+        "any"
+      ],
+      "needs": [],
+      "network": true,
+      "writes": [],
+      "author": "Microsoft",
+      "license": "Apache-2.0",
+      "version": "1.0.0",
+      "path": "mcp/playwright.yml",
+      "hash": "b28b4a62ae162ccf",
+      "server": {
+        "transport": "stdio",
+        "command": "npx",
+        "args": [
+          "@playwright/mcp@latest"
+        ],
+        "env": [],
+        "homepage": "https://github.com/microsoft/playwright-mcp",
+        "ours": false
+      }
+    },
+    {
+      "id": "postgres",
+      "kind": "mcp",
+      "title": "Postgres (restricted)",
+      "summary": "Schema, queries, explain plans and index advice for a Postgres database, in restricted (read-only) mode.",
+      "category": "data",
+      "tags": [
+        "database",
+        "postgres",
+        "sql"
+      ],
+      "agents": [
+        "any"
+      ],
+      "needs": [],
+      "network": true,
+      "writes": [],
+      "author": "Crystal DBA",
+      "license": "MIT",
+      "version": "1.0.0",
+      "path": "mcp/postgres.yml",
+      "hash": "2013dab06ba917e0",
+      "server": {
+        "transport": "stdio",
+        "command": "uvx",
+        "args": [
+          "postgres-mcp",
+          "--access-mode=restricted"
+        ],
+        "env": [
+          "DATABASE_URI"
+        ],
+        "homepage": "https://github.com/crystaldba/postgres-mcp",
+        "ours": false
+      }
+    },
+    {
+      "id": "sentry",
+      "kind": "mcp",
+      "title": "Sentry",
+      "summary": "The errors, stack traces and issues behind a bug, from Sentry's hosted server (sign in with OAuth).",
+      "category": "errors",
+      "tags": [
+        "errors",
+        "monitoring",
+        "debugging"
+      ],
+      "agents": [
+        "any"
+      ],
+      "needs": [],
+      "network": true,
+      "writes": [],
+      "author": "Sentry",
+      "license": "see homepage",
+      "version": "1.0.0",
+      "path": "mcp/sentry.yml",
+      "hash": "1e230e47a4b70c53",
+      "server": {
+        "transport": "http",
+        "url": "https://mcp.sentry.dev/mcp",
+        "env": [],
+        "homepage": "https://github.com/getsentry/toolkit",
+        "ours": false
+      }
+    }
+  ]
+}

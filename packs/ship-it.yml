@@ -1,0 +1,11 @@
+id: ship-it
+kind: pack
+title: Ship it
+summary: Prove the change works, write the release notes, and work with pull requests and Actions on GitHub.
+category: shipping
+tags: [releases, github]
+skills: [prove-it, release-notes]
+mcp: [github]
+author: sldev
+license: Apache-2.0
+version: 1.0.0

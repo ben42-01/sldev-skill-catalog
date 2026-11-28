@@ -1,0 +1,13 @@
+id: prove-it
+kind: skill
+title: Prove it before saying done
+summary: Makes the agent run the real checks, show their output and reproduce the fix before it claims success.
+category: quality
+tags: [testing, verification]
+agents: [any]
+needs: []
+network: false
+writes: []
+author: sldev
+license: Apache-2.0
+version: 1.0.0

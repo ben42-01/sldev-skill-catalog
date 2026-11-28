@@ -1,0 +1,11 @@
+id: debugging
+kind: pack
+title: Debugging
+summary: Reproduce a bug with a failing test, fix it, prove it, and see the errors behind it in Sentry.
+category: debugging
+tags: [bugs, testing]
+skills: [bug-repro-first, prove-it]
+mcp: [sentry]
+author: sldev
+license: Apache-2.0
+version: 1.0.0

@@ -1,0 +1,13 @@
+id: release-notes
+kind: skill
+title: Release notes from git
+summary: Writes user-facing release notes from the commits and pull requests since the last tag.
+category: shipping
+tags: [git, changelog, releases]
+agents: [any]
+needs: [git, gh]
+network: false
+writes: [CHANGELOG.md]
+author: sldev
+license: Apache-2.0
+version: 1.0.0

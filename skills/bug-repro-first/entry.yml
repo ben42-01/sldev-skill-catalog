@@ -1,0 +1,13 @@
+id: bug-repro-first
+kind: skill
+title: Reproduce the bug first
+summary: Writes a test that fails for the bug's reason before any fix, then shows it passing after.
+category: debugging
+tags: [testing, bugs, tdd]
+agents: [any]
+needs: []
+network: false
+writes: [tests, src]
+author: sldev
+license: Apache-2.0
+version: 1.0.0

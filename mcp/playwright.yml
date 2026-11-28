@@ -1,0 +1,16 @@
+id: playwright
+kind: mcp
+title: Playwright
+summary: Drives a real browser to click through pages, fill forms and take screenshots. Microsoft's official server.
+category: browser
+tags: [browser, testing, screenshots, e2e]
+network: true
+transport: stdio
+command: npx
+args: ['@playwright/mcp@latest']
+env: []
+homepage: https://github.com/microsoft/playwright-mcp
+ours: false
+author: Microsoft
+license: Apache-2.0
+version: 1.0.0

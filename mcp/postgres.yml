@@ -1,0 +1,16 @@
+id: postgres
+kind: mcp
+title: Postgres (restricted)
+summary: Schema, queries, explain plans and index advice for a Postgres database, in restricted (read-only) mode.
+category: data
+tags: [database, postgres, sql]
+network: true
+transport: stdio
+command: uvx
+args: [postgres-mcp, --access-mode=restricted]
+env: [DATABASE_URI]
+homepage: https://github.com/crystaldba/postgres-mcp
+ours: false
+author: Crystal DBA
+license: MIT
+version: 1.0.0

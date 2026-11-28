@@ -1,0 +1,15 @@
+id: atlassian
+kind: mcp
+title: Atlassian (Jira and Confluence)
+summary: Jira issues and Confluence pages from Atlassian's hosted server (sign in with OAuth).
+category: tickets
+tags: [jira, confluence, issues, docs]
+network: true
+transport: http
+url: https://mcp.atlassian.com/v2/mcp
+env: []
+homepage: https://github.com/atlassian/atlassian-mcp-server
+ours: false
+author: Atlassian
+license: Apache-2.0
+version: 1.0.0

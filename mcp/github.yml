@@ -1,0 +1,16 @@
+id: github
+kind: mcp
+title: GitHub
+summary: Issues, pull requests, Actions runs and code search from any agent. GitHub's official server; pick read-only or a smaller toolset on its homepage.
+category: git
+tags: [github, pull-requests, issues, ci]
+network: true
+transport: stdio
+command: docker
+args: [run, -i, --rm, -e, GITHUB_PERSONAL_ACCESS_TOKEN, ghcr.io/github/github-mcp-server]
+env: [GITHUB_PERSONAL_ACCESS_TOKEN]
+homepage: https://github.com/github/github-mcp-server
+ours: false
+author: GitHub
+license: MIT
+version: 1.0.0

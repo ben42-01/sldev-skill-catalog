@@ -1,0 +1,15 @@
+id: sentry
+kind: mcp
+title: Sentry
+summary: The errors, stack traces and issues behind a bug, from Sentry's hosted server (sign in with OAuth).
+category: errors
+tags: [errors, monitoring, debugging]
+network: true
+transport: http
+url: https://mcp.sentry.dev/mcp
+env: []
+homepage: https://github.com/getsentry/toolkit
+ours: false
+author: Sentry
+license: see homepage
+version: 1.0.0

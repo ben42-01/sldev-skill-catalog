@@ -1,0 +1,16 @@
+id: chrome-devtools
+kind: mcp
+title: Chrome DevTools
+summary: Performance traces, console and network requests of a page in Chrome. Listed with Google's usage statistics turned off.
+category: browser
+tags: [browser, performance, debugging]
+network: true
+transport: stdio
+command: npx
+args: [-y, chrome-devtools-mcp@latest, --no-usage-statistics]
+env: []
+homepage: https://github.com/ChromeDevTools/chrome-devtools-mcp
+ours: false
+author: Chrome DevTools team
+license: Apache-2.0
+version: 1.0.0

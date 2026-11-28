@@ -1,0 +1,16 @@
+id: context7
+kind: mcp
+title: Context7
+summary: Current, version-specific library docs and examples pulled into the agent's context. Queries go to context7.com.
+category: docs
+tags: [docs, libraries]
+network: true
+transport: stdio
+command: npx
+args: [-y, '@upstash/context7-mcp']
+env: []
+homepage: https://github.com/upstash/context7
+ours: false
+author: Upstash
+license: MIT
+version: 1.0.0
